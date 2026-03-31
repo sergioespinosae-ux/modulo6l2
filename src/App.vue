@@ -1,30 +1,38 @@
+<script setup>
+import { onMounted } from 'vue';
+
+onMounted(() => {
+    if (localStorage.getItem('modo_oscuro') === 'true') {
+        document.body.classList.add('dark-mode');
+    }
+});
+</script>
+
 <template>
-  <nav>
-    <router-link to="/">Home</router-link> |
-    <router-link to="/about">About</router-link>
+  <div id="layout">
+    <header>
+      <nav>
+    <!-- router-link evita que la página se recargue (es súper rápido) -->
+    <router-link to="/">Inicio</router-link>
+    <router-link to="/nueva">Cargar Mascota</router-link>
+    <router-link to="/about">Estadísticas</router-link>
+    <router-link to="/config">Ajustes</router-link>
   </nav>
-  <router-view/>
+    </header>
+
+    <!-- Aquí Vue Router "inyecta" el componente según la URL -->
+    <main class="container">
+      <router-view />
+    </main>
+  </div>
 </template>
 
 <style>
-#app {
-  font-family: Avenir, Helvetica, Arial, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  text-align: center;
-  color: #2c3e50;
-}
+/* Animación suave entre páginas */
+.fade-enter-active, .fade-leave-active { transition: opacity 0.3s ease; }
+.fade-enter-from, .fade-leave-to { opacity: 0; }
 
-nav {
-  padding: 30px;
-}
-
-nav a {
-  font-weight: bold;
-  color: #2c3e50;
-}
-
-nav a.router-link-exact-active {
-  color: #42b983;
-}
+#layout { max-width: 1200px; margin: 0 auto; }
+nav { display: flex; gap: 20px; padding: 20px; background: white; }
+.router-link-active { color: #4f46e5; font-weight: bold; } /* Se activa sola */
 </style>

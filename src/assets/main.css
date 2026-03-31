@@ -1,0 +1,51 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+/* Global Styles */
+body {
+  margin: 0;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  color: #1e293b;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+/* Custom Dark Mode Theme */
+body.dark-mode {
+  background-color: #0f172a;
+  color: #f1f5f9;
+}
+body.dark-mode nav {
+  background-color: #1e293b !important;
+}
+body.dark-mode .card,
+body.dark-mode .form-card,
+body.dark-mode .config-view .card {
+  background-color: #1e293b;
+  color: #e2e8f0;
+  border: 1px solid #334155;
+}
+body.dark-mode .image-wrapper {
+  background-color: #334155 !important;
+}
+body.dark-mode input,
+body.dark-mode select {
+  background-color: #334155;
+  color: #fff;
+  border-color: #475569;
+}
+body.dark-mode a {
+  color: #a5b4fc;
+}
+body.dark-mode h1,
+body.dark-mode h2,
+body.dark-mode h3 {
+  color: #f8fafc;
+}
+body.dark-mode .btn-delete {
+  background-color: #334155;
+  color: white;
+}
+body.dark-mode .btn-delete:hover {
+  background-color: #ef4444;
+}
